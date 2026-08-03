@@ -11,7 +11,7 @@ permalink: /mi-cv/
     <div class="job-entry">
         <div class="job-timeline">
             2021 - 
-            <span class="job-present">present</span>
+            <span class="job-present">presente</span>
         </div>
         <div class="job-details">
             <h3 class="job-title">Desarrollador de Software Senior</h3>
