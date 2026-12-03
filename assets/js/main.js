@@ -55,11 +55,14 @@ if (backToTopButton) {
 // ANIMACIÓN SUAVE PARA ENLACES INTERNOS
 // ============================================
 
+// Se busca por id (no con querySelector) para soportar ids que empiezan con números (#2026)
+// o con acentos (#la-solución); si el ancla no existe, el link funciona normalmente.
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const id = decodeURIComponent(this.getAttribute('href').slice(1));
+        const target = id && document.getElementById(id);
         if (target) {
+            e.preventDefault();
             target.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'

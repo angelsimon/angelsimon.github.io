@@ -1,15 +1,14 @@
 ---
 layout: default
 ---
-
-<article class="post-content">
-    <h1 class="post-heading">{{ page.title }}</h1>
-    
-    <div class="post-meta">
-        {% if page.date %}
-        <span class="post-date">Publicado el {{ page.date | date: "%d %B %Y" }}</span>
-        {% endif %}
-    </div>
+{%- comment -%}
+  Páginas sueltas (Sobre mí, Mi CV). Los párrafos y listas usan el ancho de lectura;
+  los bloques HTML propios (como las secciones del CV) conservan el ancho completo.
+{%- endcomment -%}
+<article class="post-content pagina">
+    <header class="entrada-encabezado">
+        <h1 class="post-heading">{{ page.title }}<span class="editorial-titulo__punto">.</span></h1>
+    </header>
 
     {{ content }}
 </article>

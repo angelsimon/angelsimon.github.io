@@ -100,29 +100,16 @@ p{
     line-height: 1.75em;
 }
 
+/* Cita: borde con el color de acento, sin caja */
 blockquote {
-    position: relative;
     margin: 2rem 0;
-    padding: 1.5rem 2rem 1.5rem 3rem;
-    background: var(--body-background-color);
-    border-left: 6px solid var(--primary-color);
-    border-radius: 4px;
-    font-size: 1.3rem;
+    padding: 0.25rem 0 0.25rem 1.5rem;
+    border-left: 4px solid var(--link-color);
+    font-family: var(--title-font);
+    font-size: 1.35rem;
     font-style: italic;
-    line-height: 1.7;
-    color: var(--secondary-color);
-    box-shadow: 0 2px 8px rgba(0,0,0,.05);
-}
-
-blockquote::before {
-    content: "❝";
-    position: absolute;
-    left: 0.8rem;
-    top: 0.3rem;
-    font-size: 3rem;
-    color: var(--terciary-color);
-    font-style: normal;
-    line-height: 1;
+    line-height: 1.5;
+    color: var(--title-font-color);
 }
 
 blockquote p {
@@ -146,17 +133,32 @@ blockquote p {
 }
 
 figure.highlight {
+    position: relative;
     font-family: var(--monospace-font);
     margin-bottom: 2rem;
     border-radius: 8px;
     font-size: 0.9rem;
-    padding: 20px;
+    padding: 2.5rem 20px 20px;
     overflow-x: auto;
+}
+
+/* Lenguaje del bloque (Rouge agrega data-lang al <code>) */
+figure.highlight code[data-lang]::before {
+    content: attr(data-lang);
+    position: absolute;
+    top: 0.75rem;
+    left: 20px;
+    font-family: var(--body-font);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(248, 248, 242, 0.45);
 }
 
 .code-scroll figure.highlight {
     overflow-y: auto;
-    max-height: calc(var(--code-lines, 10) * 1.5em + 40px);
+    max-height: calc(var(--code-lines, 10) * 1.5em + 60px);
 }
 
 pre code {
@@ -463,16 +465,12 @@ h6 { font-size: var(--h6-size); }
 }
 
 .post-heading {
-    font-size: 2.5rem;
+    max-width: 52rem;
+    margin-bottom: 0.75rem;
+    font-size: clamp(2rem, 4.5vw, 3rem);
     font-weight: 700;
-    line-height: 1.2;
-}
-
-.post-meta {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
 }
 
 .category-tag {
@@ -493,17 +491,6 @@ h6 { font-size: var(--h6-size); }
     border-radius: 3px;
     font-weight: 500;
     line-height: 1em;
-}
-
-.post-meta__separator {
-    color: var(--separator-color);
-    font-weight: 300;
-    font-size: 1.2em;
-}
-
-.post-date {
-    font-size: 1rem;
-    color: var(--terciary-color);
 }
 
 .post-content h2,
@@ -645,27 +632,6 @@ h6 { font-size: var(--h6-size); }
 
 .copy-btn.copied {
     color: #4caf50;
-}
-
-/* ============================================
-   NAVEGACIÓN DE POST
-   ============================================ */
-
-.post-navigation {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 3rem;
-    gap: 1rem;
-}
-
-.nav-link {
-    color: var(--link-color);
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.nav-link:hover {
-    text-decoration: underline;
 }
 
 /* ============================================
@@ -1327,6 +1293,237 @@ h6 { font-size: var(--h6-size); }
 }
 
 /* ============================================
+   ENTRADAS Y PÁGINAS (_layouts/post.html y page.html)
+   ============================================ */
+
+.entrada-encabezado {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.entrada-migas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+}
+
+.entrada-migas a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.entrada-migas a:hover {
+    color: var(--link-color);
+}
+
+.entrada-migas .editorial-label {
+    margin: 0;
+    color: var(--title-font-color);
+}
+
+.entrada-meta {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--secondary-color);
+}
+
+/* Contenido con ancho de lectura + columna lateral fija */
+.entrada-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) 14rem;
+    justify-content: space-between;
+    align-items: start;
+    gap: 2.5rem 4rem;
+}
+
+.entrada--pagina .entrada-cuerpo {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+}
+
+/* Bajada: el primer párrafo un poco más grande */
+.entrada-contenido > p:first-child {
+    font-family: var(--title-font);
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: var(--title-font-color);
+}
+
+.entrada-contenido :is(h2, h3, h4) {
+    scroll-margin-top: 8rem;
+}
+
+.entrada-lateral {
+    position: sticky;
+    top: 8rem;
+    display: grid;
+    gap: 2rem;
+}
+
+.entrada-bloque__titulo {
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+.entrada-indice {
+    list-style: none;
+    border-left: 2px solid color-mix(in srgb, var(--separator-color) 40%, transparent);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.entrada-indice li + li {
+    margin-top: 0.6rem;
+}
+
+.entrada-indice a {
+    display: block;
+    padding-left: 0.9rem;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.entrada-indice a:hover {
+    color: var(--link-color);
+}
+
+/* Índice de páginas estáticas (años o secciones cortas) como chips */
+.entrada-indice--chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    border-left: none;
+}
+
+.entrada-indice--chips li + li {
+    margin-top: 0;
+}
+
+.entrada-indice--chips a {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background-color: color-mix(in srgb, var(--link-color) 15%, transparent);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--title-font-color);
+}
+
+.entrada-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+/* Páginas estáticas: listas en dos columnas y secciones con el número liviano de los listados */
+.entrada--pagina .entrada-contenido ul {
+    columns: 2;
+    column-gap: 3rem;
+}
+
+.entrada--pagina .entrada-contenido li {
+    break-inside: avoid;
+    font-size: 1rem;
+}
+
+.entrada--pagina .entrada-contenido h3 {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--separator-color);
+    font-size: 1.75rem;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary-color);
+}
+
+/* Anterior / siguiente */
+.entrada-navegacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 3px solid var(--primary-color);
+}
+
+.entrada-navegacion__enlace {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-decoration: none;
+}
+
+.entrada-navegacion__enlace--siguiente {
+    grid-column: 2;
+    text-align: right;
+}
+
+.entrada-navegacion__etiqueta {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+.entrada-navegacion__titulo {
+    font-family: var(--title-font);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--title-font-color);
+}
+
+.entrada-navegacion__enlace:hover .entrada-navegacion__titulo {
+    color: var(--link-color);
+}
+
+/* Páginas sueltas: ancho de lectura para el texto; los bloques HTML propios (CV) quedan a ancho completo */
+.pagina > :is(p, ul, ol, blockquote, h2, h3, h4) {
+    max-width: 46rem;
+}
+
+@media (max-width: 900px) {
+    .entrada-cuerpo,
+    .entrada--pagina .entrada-cuerpo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .entrada-lateral {
+        position: static;
+        order: -1;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px dashed var(--separator-color);
+    }
+}
+
+@media (max-width: 600px) {
+    .entrada--pagina .entrada-contenido ul {
+        columns: 1;
+    }
+
+    .entrada-navegacion {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .entrada-navegacion__enlace--siguiente {
+        grid-column: auto;
+        text-align: left;
+    }
+
+    .entrada-contenido > p:first-child {
+        font-size: 1.15rem;
+    }
+}
+
+/* ============================================
    RESPONSIVE - TABLET
    ============================================ */
 
@@ -1394,11 +1591,6 @@ h6 { font-size: var(--h6-size); }
 
     .section-heading {
         font-size: 1.7rem;
-    }
-
-    .post-navigation {
-        flex-direction: column;
-        text-align: center;
     }
 
     .back-to-top {

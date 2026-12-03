@@ -1,0 +1,14 @@
+{%- comment -%}
+  Índice a partir de los encabezados del contenido ya renderizado (kramdown/GFM les genera el id).
+  Parámetros: contenido (HTML), nivel ("h2" | "h3").
+  Devuelve un <li><a href="#id">Título</a></li> por encabezado, o nada si no hay.
+{%- endcomment -%}
+{%- assign marca = "<" | append: include.nivel | append: ' id="' -%}
+{%- assign cierre = "</" | append: include.nivel | append: ">" -%}
+{%- assign partes = include.contenido | split: marca -%}
+{%- for parte in partes offset: 1 -%}
+    {%- assign resto = parte | split: cierre | first -%}
+    {%- assign id = resto | split: '"' | first -%}
+    {%- assign titulo = resto | remove_first: id | remove_first: '">' | strip_html | strip -%}
+    <li><a href="#{{ id }}">{{ titulo }}</a></li>
+{%- endfor -%}

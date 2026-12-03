@@ -1,52 +1,104 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Entradas del blog (_posts) y páginas estáticas (colección _paginas).
+  Estilos: sección "ENTRADAS Y PÁGINAS" de styles.css.
+{%- endcomment -%}
+{%- include home/datos.html -%}
+{%- if page.collection == "paginas" -%}
+    {%- assign es_pagina = true -%}
+    {%- assign coleccion = home_paginas -%}
+{%- else -%}
+    {%- assign es_pagina = false -%}
+    {%- assign coleccion = home_posts -%}
+{%- endif -%}
 
-<article class="post-content">
-    <h1 class="post-heading">{{ page.title }}</h1>
-    
-    <div class="post-meta">
-        {% if page.categories %}
-            {% for category in page.categories %}
-                <span class="category-tag">
-                <a href="{{ '/categories/' | relative_url }}#{{ category | slugify }}">
-                    {{ category }}
-                </a>
-                </span>
-            {% endfor %}
-            {% endif %}
+{%- comment -%} Índice: se arma con los h2 del contenido o, si no hay, con los h3 {%- endcomment -%}
+{%- if content contains '<h2 id="' -%}{%- assign nivel = "h2" -%}{%- else -%}{%- assign nivel = "h3" -%}{%- endif -%}
+{%- capture indice -%}{% include indice.html contenido=content nivel=nivel %}{%- endcapture -%}
+{%- assign indice = indice | strip -%}
 
-        {% if page.tags %}
-            {% for tag in page.tags %}
-                <span class="tag">
-                <a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">
-                    {{ tag }}
-                </a>
-                </span>
-            {% endfor %}
-        {% endif %}
+{%- assign mes = page.date | date: "%-m" | minus: 1 -%}
+{%- assign minutos = content | number_of_words | divided_by: 200 | at_least: 1 -%}
 
-        <span class="post-meta__separator">▪</span>
-        <span class="post-date">Publicado el {{ page.date | date: "%d/%m/%Y" }}</span>
+{%- comment -%} Anterior/siguiente dentro de la misma colección (blog o páginas estáticas) {%- endcomment -%}
+{%- assign posicion = nil -%}
+{%- for item in coleccion -%}{%- if item.url == page.url -%}{%- assign posicion = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign mas_nueva = nil -%}
+{%- assign mas_vieja = nil -%}
+{%- if posicion != nil -%}
+    {%- if posicion > 0 -%}{%- assign i = posicion | minus: 1 -%}{%- assign mas_nueva = coleccion[i] -%}{%- endif -%}
+    {%- assign i = posicion | plus: 1 -%}{%- assign mas_vieja = coleccion[i] -%}
+{%- endif -%}
+
+<article class="entrada{% if es_pagina %} entrada--pagina{% endif %}">
+    <header class="entrada-encabezado">
+        <nav class="entrada-migas" aria-label="Ruta">
+            {%- if es_pagina %}
+            <a href="{{ '/paginas/' | relative_url }}">Páginas estáticas</a>
+            {%- else %}
+            <a href="{{ '/blog/' | relative_url }}">Blog</a>
+            {%- for categoria in page.categories limit: 1 %}
+            <span aria-hidden="true">/</span>
+            <a class="editorial-label" href="{{ '/categories/' | relative_url }}#{{ categoria | slugify }}">{{ categoria }}</a>
+            {%- endfor %}
+            {%- endif %}
+        </nav>
+        <h1 class="post-heading">{{ page.title }}</h1>
+        {%- if es_pagina %}
+            {%- if page.last_modified_at %}
+            {%- assign mes_mod = page.last_modified_at | date: "%-m" | minus: 1 %}
+        <p class="entrada-meta">Actualizada el <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%d" }} {{ home_meses_cortos[mes_mod] }} {{ page.last_modified_at | date: "%Y" }}</time></p>
+            {%- endif %}
+        {%- else %}
+        <p class="entrada-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d" }} {{ home_meses_cortos[mes] }} {{ page.date | date: "%Y" }}</time> · {{ minutos }} min de lectura</p>
+        {%- endif %}
+    </header>
+
+    <div class="entrada-cuerpo">
+        <div class="post-content entrada-contenido">
+            {{ content }}
+        </div>
+
+        {%- if indice != "" or page.tags.size > 0 %}
+        <aside class="entrada-lateral">
+            {%- if indice != "" %}
+            <nav class="entrada-bloque" aria-labelledby="entrada-indice">
+                <p id="entrada-indice" class="entrada-bloque__titulo">{% if es_pagina %}Índice{% else %}En esta entrada{% endif %}</p>
+                <ol class="entrada-indice{% if nivel == 'h3' and es_pagina %} entrada-indice--chips{% endif %}">{{ indice }}</ol>
+            </nav>
+            {%- endif %}
+            {%- if page.tags.size > 0 %}
+            <div class="entrada-bloque">
+                <p class="entrada-bloque__titulo">Tags</p>
+                <div class="entrada-tags">
+                    {%- for tag in page.tags %}
+                    <span class="tag"><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a></span>
+                    {%- endfor %}
+                </div>
+            </div>
+            {%- endif %}
+        </aside>
+        {%- endif %}
     </div>
 
-    <hr class="separator">
-
-    {{ content }}
-
-    <hr class="separator" style="margin-top: 3rem;">
-
-    <nav class="post-navigation">
-        {% if page.previous %}
-        <a href="{{ page.previous.url | relative_url }}" class="nav-link">← {{ page.previous.title }}</a>
-        {% else %}
-        <span></span>
-        {% endif %}
-        
-        {% if page.next %}
-        <a href="{{ page.next.url | relative_url }}" class="nav-link">{{ page.next.title }} →</a>
-        {% endif %}
+    {%- if mas_vieja or mas_nueva %}
+    <nav class="entrada-navegacion" aria-label="{% if es_pagina %}Otras páginas estáticas{% else %}Otras entradas{% endif %}">
+        {%- if mas_vieja %}
+        <a class="entrada-navegacion__enlace" href="{{ mas_vieja.url | relative_url }}">
+            <span class="entrada-navegacion__etiqueta">← Anterior</span>
+            <span class="entrada-navegacion__titulo">{{ mas_vieja.title }}</span>
+        </a>
+        {%- endif %}
+        {%- if mas_nueva %}
+        <a class="entrada-navegacion__enlace entrada-navegacion__enlace--siguiente" href="{{ mas_nueva.url | relative_url }}">
+            <span class="entrada-navegacion__etiqueta">Siguiente →</span>
+            <span class="entrada-navegacion__titulo">{{ mas_nueva.title }}</span>
+        </a>
+        {%- endif %}
     </nav>
+    {%- endif %}
 </article>
 
 {% include disqus.html %}
