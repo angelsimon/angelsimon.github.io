@@ -38,6 +38,7 @@ exclude:
   - node_modules
   - vendor
   - README.md
+  - capturas
 
 # Timezone y lenguaje
 timezone: America/Argentina/Buenos_Aires
