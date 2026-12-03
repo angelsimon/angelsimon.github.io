@@ -1,4 +1,8 @@
-{% if site.google_analytics %}
+{%- comment -%}
+  Google Analytics 4. Sólo se carga en producción (GitHub Pages compila con JEKYLL_ENV=production);
+  en el Docker local (JEKYLL_ENV=development) no se carga, así las pruebas no cuentan como visitas.
+{%- endcomment -%}
+{% if site.google_analytics and jekyll.environment == "production" %}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
 <script>

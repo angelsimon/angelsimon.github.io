@@ -1,10 +1,10 @@
 # Configuración del sitio Jekyll
 title: ANGEL SIMON
 description: Blog personal de Angel Simón
-url: "" # la URL base de tu sitio (sin "/" al final)
+url: "https://angelsimon.com.ar" # la URL base de tu sitio (sin "/" al final)
 baseurl: "" # el subpath de tu sitio, ej: /blog
 keywords: desarrollo de software, programación, literatura, retrogaming
-google_analytics: G-XXXXXXXXXX
+google_analytics: G-8F4VL5PMVL # sólo se carga en producción (ver _includes/google_analytics.html)
 discus-identifier:  angel-simon
 
 # Autor
