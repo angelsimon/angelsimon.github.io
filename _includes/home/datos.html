@@ -1,0 +1,15 @@
+{%- comment -%}
+  Datos compartidos por la home, /blog/, /paginas/, las taxonomías y las entradas.
+  Después de incluirlo quedan disponibles:
+    perfil             → site.data.perfil (_data/perfil.yml)
+    home_limite        → cantidad de elementos por sección en la home
+    home_posts         → entradas del blog (sin borradores), más nuevas primero
+    home_paginas       → páginas estáticas (colección _paginas), la actualizada más recientemente primero;
+                         las que no tienen `last_modified_at` quedan al final
+    home_meses_cortos  → "ene,feb,..." para formatear fechas en castellano
+{%- endcomment -%}
+{%- assign perfil = site.data.perfil -%}
+{%- assign home_limite = 5 -%}
+{%- assign home_posts = site.posts | where_exp: "p", "p.status != 'draft'" -%}
+{%- assign home_paginas = site.paginas | sort: "last_modified_at" | reverse -%}
+{%- assign home_meses_cortos = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," -%}

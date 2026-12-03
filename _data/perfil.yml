@@ -1,0 +1,39 @@
+# Perfil que se muestra en la página principal (lo usan todos los diseños de _includes/home/).
+# Los textos salen de la home anterior, de "Sobre mí" (about.md) y de "Mi CV" (mi-cv.md).
+
+nombre: Angel Simón
+foto: /images/user1100.jpg
+saludo: Hola, soy Angel.
+subtitulo: Licenciado en Informática, desarrollador de software y docente universitario.
+
+roles:
+  - Licenciado en Informática
+  - Desarrollador de Software Senior
+  - Docente universitario en la UTN
+
+# Presentación breve (estilo "consola" de la home anterior)
+intro: >-
+  Hola, soy Angel. Soy Licenciado en Informática. Actualmente trabajo como desarrollador de
+  software y también me desempeño como docente universitario.
+
+# Extracto del perfil profesional
+resumen: >-
+  Me desempeño como Desarrollador de Software Senior en Halley Accurate Solutions, donde participo
+  en el diseño y la evolución de una plataforma de gestión para estaciones de servicio con .NET
+  (C# y VB.NET) y MySQL: servicios REST, integraciones fiscales con AFIP/ARCA y medios de pago como
+  MercadoPago. Desde 2007 también soy docente en la Universidad Tecnológica Nacional, en las
+  carreras de Técnico Universitario en Programación e Ingeniería Mecánica.
+
+personal: >-
+  En mi tiempo libre disfruto de la programación, la lectura, el retrogaming y todo lo relacionado
+  con la informática.
+
+habilidades: [C#, VB.NET, SQL, Docker, Git, C++]
+
+redes:
+  - nombre: LinkedIn
+    url: https://www.linkedin.com/in/arsimon/
+  - nombre: GitHub
+    url: https://www.github.com/angelsimon/
+  - nombre: Instagram
+    url: https://www.instagram.com/legna.nomis

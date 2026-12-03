@@ -1,0 +1,9 @@
+{%- comment -%}
+  Texto breve de una entrada o página: su `description` o, si no tiene, el primer párrafo.
+  Se corta en el primer </p> porque los .md usan CRLF y el separador de extractos de Jekyll ("\n\n")
+  no coincide, así que `excerpt` trae el contenido completo.
+  Uso: {% include home/extracto.html item=post palabras=25 %}
+{%- endcomment -%}
+{%- assign _extracto = include.item.description -%}
+{%- unless _extracto -%}{%- assign _extracto = include.item.excerpt | split: "</p>" | first -%}{%- endunless -%}
+{{- _extracto | strip_html | normalize_whitespace | strip | truncatewords: include.palabras, "…" | replace: ".…", "." -}}

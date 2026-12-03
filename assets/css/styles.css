@@ -922,6 +922,232 @@ h6 { font-size: var(--h6-size); }
 
 
 /* ============================================
+   HOME (index.html)
+   ============================================ */
+
+.home h1 a,
+.home h2 a,
+.home h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.home h1 a:hover,
+.home h2 a:hover,
+.home h3 a:hover {
+    text-decoration: underline;
+}
+
+.home-section {
+    margin-top: 4rem;
+}
+
+.home-more {
+    color: var(--link-color);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.home-more:hover {
+    text-decoration: underline;
+}
+
+.editorial-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* Etiqueta tipo badge ("SOBRE MÍ", "ÚLTIMAS ENTRADAS DEL BLOG", ...) */
+.editorial-label {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    background-color: color-mix(in srgb, var(--link-color) 15%, transparent);
+    font-family: var(--body-font);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--title-font-color);
+}
+
+.editorial-titulo {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+/* El nombre resaltado como con marcador */
+.editorial-titulo__nombre {
+    padding: 0 0.04em;
+    background: linear-gradient(transparent 52%, color-mix(in srgb, var(--link-color) 40%, transparent) 52%, color-mix(in srgb, var(--link-color) 40%, transparent) 80%, transparent 80%);
+}
+
+.editorial-titulo__punto {
+    color: var(--link-color);
+}
+
+.editorial-bajada {
+    margin-bottom: 1.75rem;
+    font-family: var(--title-font);
+    font-size: 1.6rem;
+    line-height: 1.35;
+    color: var(--secondary-color);
+}
+
+.editorial-resumen {
+    max-width: 62ch;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+.editorial-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.editorial-enlaces a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+.editorial-enlaces a:hover {
+    text-decoration: underline;
+}
+
+.editorial-foto {
+    margin: 0;
+}
+
+.editorial-foto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: 54% 50%;
+    border-radius: 8px;
+}
+
+.editorial-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.editorial-section-header .editorial-label {
+    margin: 0;
+}
+
+.editorial-list {
+    list-style: none;
+}
+
+.editorial-row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px dashed var(--separator-color);
+}
+
+.editorial-row--pagina {
+    grid-template-columns: 3rem minmax(0, 1fr);
+}
+
+.editorial-row__num {
+    font-family: var(--title-font);
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary-color);
+}
+
+.editorial-row__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
+}
+
+.editorial-row__dato {
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--secondary-color);
+    white-space: nowrap;
+}
+
+.editorial-row__titulo {
+    font-family: var(--title-font);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--title-font-color);
+    text-decoration: none;
+}
+
+.editorial-row__titulo:hover {
+    color: var(--link-color);
+}
+
+.editorial-row__desc {
+    grid-column: 2;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--secondary-color);
+}
+
+@media (max-width: 900px) {
+    .editorial-hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .editorial-foto img {
+        aspect-ratio: 16 / 9;
+        object-position: 50% 25%;
+    }
+}
+
+@media (max-width: 600px) {
+    .editorial-row {
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+    }
+
+    .editorial-row__chips,
+    .editorial-row__dato {
+        grid-column: 2;
+    }
+
+    .editorial-row__chips {
+        justify-content: flex-start;
+        margin-top: 0.4rem;
+    }
+
+    .editorial-row__titulo {
+        font-size: 1.15rem;
+    }
+
+    .editorial-bajada {
+        font-size: 1.3rem;
+    }
+}
+
+/* ============================================
    RESPONSIVE - TABLET
    ============================================ */
 
