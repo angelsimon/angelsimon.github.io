@@ -43,11 +43,23 @@ exclude:
 timezone: America/Argentina/Buenos_Aires
 lang: es
 
+# Páginas estáticas (listas que se van actualizando, como Libros o Videojuegos).
+# Son una colección aparte de los posts: no entran en la paginación del blog ni en el feed.
+collections:
+  paginas:
+    output: true
+    permalink: /:name/
+
 # Configuración de posts
 defaults:
   - scope:
       path: ""
       type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+      type: "paginas"
     values:
       layout: "post"
   - scope:

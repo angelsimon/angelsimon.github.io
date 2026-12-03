@@ -1,12 +1,10 @@
 ---
 title: "Videojuegos"
 date: 2025-11-19
+last_modified_at: 2026-03-07
 author: Angel Simon
-layout: post
 permalink: /mis-videojuegos/
-category: notes
 tags: [videojuegos, retrogaming]
-status: pinned
 ---
 
 Un breve listado de todos los jueguitos que jugué, los que recomiendo (❤️) y aquellos que pude pasarlos hasta el final (⭐)

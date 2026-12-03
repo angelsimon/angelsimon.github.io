@@ -1,12 +1,10 @@
 ---
 title: "Libros"
 date: 2025-11-19
+last_modified_at: 2026-08-03
 author: Angel Simon
-layout: post
 permalink: /mis-libros/
-category: notes
 tags: [libros, lectura]
-status: pinned
 ---
 
 Un breve listado de todos los libros que leí, estoy leyendo (📌), recomiendo leer (❤️) y los que abandoné sin terminar (💀).
