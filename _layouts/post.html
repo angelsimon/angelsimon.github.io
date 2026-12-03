@@ -14,9 +14,12 @@ layout: default
     {%- assign coleccion = home_posts -%}
 {%- endif -%}
 
+{%- comment -%} Cuentos (formato: cuento): sin índice ni bajada {%- endcomment -%}
+{%- if page.formato == "cuento" -%}{%- assign es_cuento = true -%}{%- else -%}{%- assign es_cuento = false -%}{%- endif -%}
+
 {%- comment -%} Índice: se arma con los h2 del contenido o, si no hay, con los h3 {%- endcomment -%}
 {%- if content contains '<h2 id="' -%}{%- assign nivel = "h2" -%}{%- else -%}{%- assign nivel = "h3" -%}{%- endif -%}
-{%- capture indice -%}{% include indice.html contenido=content nivel=nivel %}{%- endcapture -%}
+{%- capture indice -%}{% unless es_cuento %}{% include indice.html contenido=content nivel=nivel %}{% endunless %}{%- endcapture -%}
 {%- assign indice = indice | strip -%}
 
 {%- assign mes = page.date | date: "%-m" | minus: 1 -%}
@@ -32,7 +35,7 @@ layout: default
     {%- assign i = posicion | plus: 1 -%}{%- assign mas_vieja = coleccion[i] -%}
 {%- endif -%}
 
-<article class="entrada{% if es_pagina %} entrada--pagina{% endif %}">
+<article class="entrada{% if es_pagina %} entrada--pagina{% endif %}{% if es_cuento %} entrada--cuento{% endif %}">
     <header class="entrada-encabezado">
         <nav class="entrada-migas" aria-label="Ruta">
             {%- if es_pagina %}
@@ -59,6 +62,9 @@ layout: default
     <div class="entrada-cuerpo">
         <div class="post-content entrada-contenido">
             {{ content }}
+            {%- if page.medium %}
+            <p class="entrada-origen">Originalmente publicado en: <a href="{{ page.medium }}" target="_blank" rel="noopener">Medium</a></p>
+            {%- endif %}
         </div>
 
         {%- if indice != "" or page.tags.size > 0 %}
