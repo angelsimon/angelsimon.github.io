@@ -1,0 +1,8 @@
+{%- comment -%} Encabezado de /blog/ y /paginas/. Parámetros: etiqueta, titulo, descripcion. {%- endcomment -%}
+<header class="listado-encabezado">
+    <p class="editorial-label">{{ include.etiqueta }}</p>
+    <h1 class="listado-titulo">{{ include.titulo }}<span class="editorial-titulo__punto">.</span></h1>
+    {%- if include.descripcion %}
+    <p class="listado-descripcion">{{ include.descripcion }}</p>
+    {%- endif %}
+</header>

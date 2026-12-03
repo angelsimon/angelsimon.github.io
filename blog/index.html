@@ -1,0 +1,43 @@
+---
+layout: default
+title: Blog
+description: "Artículos sobre desarrollo de software y programación, de la más reciente a la más antigua."
+---
+{%- comment -%}
+  Listado completo del blog, paginado por jekyll-paginate (paginate_path: /blog/page:num/).
+  Las páginas estáticas son la colección _paginas (no pasan por el paginador) y se listan en /paginas/;
+  los borradores (status: draft) se filtran en el bucle.
+  Estilos: sección "LISTADOS" de styles.css.
+{%- endcomment -%}
+{%- include home/datos.html -%}
+{%- assign lista = paginator.posts | where_exp: "p", "p.status != 'draft'" -%}
+{%- capture etiqueta -%}{{ home_posts.size }} {% if home_posts.size == 1 %}entrada{% else %}entradas{% endif %}{%- endcapture -%}
+
+<div class="listado">
+    {% include listado/encabezado.html etiqueta=etiqueta titulo="Blog" descripcion=page.description %}
+
+    <ol class="listado-lista">
+        {%- for post in lista %}
+        {%- assign mes = post.date | date: "%-m" | minus: 1 %}
+        <li class="listado-item">
+            <time class="listado-item__lateral" datetime="{{ post.date | date_to_xmlschema }}">
+                <span class="listado-item__numero">{{ post.date | date: "%d" }}</span>
+                <span class="listado-item__sub">{{ home_meses_cortos[mes] }} {{ post.date | date: "%Y" }}</span>
+            </time>
+            <div>
+                <h2 class="listado-item__titulo"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+                <p class="listado-item__extracto">{% include home/extracto.html item=post palabras=35 %}</p>
+            </div>
+            <div class="listado-item__chips">
+                {%- for categoria in post.categories %}
+                <span class="category-tag"><a href="{{ '/categories/' | relative_url }}#{{ categoria | slugify }}">{{ categoria }}</a></span>
+                {%- endfor %}
+            </div>
+        </li>
+        {%- endfor %}
+    </ol>
+
+    {%- if paginator.total_pages > 1 %}
+    {% include pagination.html %}
+    {%- endif %}
+</div>

@@ -23,13 +23,14 @@ kramdown:
 permalink: /:year/:month/:day/:title/
 
 # Paginación
-paginate: 25
-paginate_path: "/page/:num"
+paginate: 5
+paginate_path: "/blog/page:num/"
 
 # Plugins
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-paginate
 
 # Exclude
 exclude:

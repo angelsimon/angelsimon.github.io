@@ -1,0 +1,33 @@
+---
+layout: default
+title: Páginas estáticas
+permalink: /paginas/
+description: "Listas y páginas que voy actualizando con el tiempo."
+---
+{%- comment -%}
+  Páginas estáticas: la colección _paginas, por última actualización (ver _includes/home/datos.html).
+  Estilos: sección "LISTADOS" de styles.css.
+{%- endcomment -%}
+{%- include home/datos.html -%}
+{%- capture etiqueta -%}{{ home_paginas.size }} {% if home_paginas.size == 1 %}página{% else %}páginas{% endif %}{%- endcapture -%}
+
+<div class="listado">
+    {% include listado/encabezado.html etiqueta=etiqueta titulo="Páginas estáticas" descripcion=page.description %}
+
+    <ol class="listado-lista">
+        {%- for pagina in home_paginas %}
+        <li class="listado-item">
+            <span class="listado-item__lateral"><span class="listado-item__numero">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span></span>
+            <div>
+                <h2 class="listado-item__titulo"><a href="{{ pagina.url | relative_url }}">{{ pagina.title }}</a></h2>
+                <p class="listado-item__extracto">{% include home/extracto.html item=pagina palabras=40 %}</p>
+            </div>
+            <div class="listado-item__chips">
+                {%- for tag in pagina.tags %}
+                <span class="tag"><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a></span>
+                {%- endfor %}
+            </div>
+        </li>
+        {%- endfor %}
+    </ol>
+</div>
