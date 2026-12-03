@@ -126,6 +126,8 @@ const THEMES = [
 
 const OTHER_THEMES = [
     { name: 'gameboy', icon:'🎮' },
+    { name: 'nes', icon:'🕹️' },
+    { name: 'snes', icon:'🎮' },
     { name: 'halloween', icon:'🎃' }
 ]
 
@@ -175,16 +177,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Función auxiliar para cambiar el ícono
 function updateIcon(themeName) {
-    const themeData = THEMES.find(t => t.name === themeName);
     const iconSpan = document.querySelector('#theme-toggle .icon');
 
-    if (iconSpan && themeData) {
-        // Muestra el ícono del *siguiente* tema en el ciclo para indicar la acción
-
-        // Primero, encuentra el índice actual
+    if (iconSpan) {
+        // Muestra el ícono del *siguiente* tema en el ciclo para indicar la acción.
+        // Los temas fuera del ciclo (retro) dan -1, así que el siguiente es el primero (claro).
         const currentIndex = THEMES.findIndex(t => t.name === themeName);
-
-        // Calcula el índice del ícono a mostrar (el próximo en la lista)
         const nextIconIndex = (currentIndex + 1) % THEMES.length;
 
         iconSpan.textContent = THEMES[nextIconIndex].icon;
@@ -207,4 +205,54 @@ function updateTheme(themeName) {
         updateIcon(themeName);
     }
 
+}
+
+// ============================================
+// EASTER EGG: "retrogaming" EN LA HOME
+// Aplica al azar un tema retro (distinto del actual). Se sale con el botón de tema.
+// ============================================
+
+const RETRO_THEMES = [
+    { name: 'nes', label: 'Nintendo NES' },
+    { name: 'snes', label: 'Super Nintendo' },
+    { name: 'gameboy', label: 'Game Boy' },
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+    const trigger = document.querySelector('[data-retro]');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => {
+        const actual = document.body.getAttribute('data-theme');
+        const opciones = RETRO_THEMES.filter(t => t.name !== actual);
+        const elegido = opciones[Math.floor(Math.random() * opciones.length)];
+
+        updateTheme(elegido.name);
+        encenderConsola();
+        mostrarAvisoRetro('🎮 Modo ' + elegido.label + '. Tocá ☀️ arriba para volver.');
+    });
+});
+
+// Destello con líneas de CRT al "encender la consola"
+function encenderConsola() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const flash = document.createElement('div');
+    flash.className = 'retro-flash';
+    flash.addEventListener('animationend', () => flash.remove());
+    document.body.appendChild(flash);
+}
+
+// Aviso temporal abajo de la pantalla
+function mostrarAvisoRetro(texto) {
+    let aviso = document.querySelector('.retro-aviso');
+    if (!aviso) {
+        aviso = document.createElement('div');
+        aviso.className = 'retro-aviso';
+        aviso.setAttribute('role', 'status');
+        document.body.appendChild(aviso);
+    }
+    aviso.textContent = texto;
+    aviso.classList.add('visible');
+    clearTimeout(aviso.temporizador);
+    aviso.temporizador = setTimeout(() => aviso.classList.remove('visible'), 4500);
 }

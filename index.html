@@ -15,7 +15,9 @@ layout: default
             <h1 class="editorial-titulo">{{ saludo | pop | join: " " }} <span class="editorial-titulo__nombre">{{ saludo | last | remove: "." }}</span><span class="editorial-titulo__punto">.</span></h1>
             <p class="editorial-bajada">{{ perfil.subtitulo }}</p>
             <p class="editorial-resumen">{{ perfil.resumen }}</p>
-            <p class="editorial-resumen">{{ perfil.personal }}</p>
+            {%- comment -%} Easter egg: "retrogaming" activa un tema retro al azar (ver main.js y "TEMAS RETRO" en styles.css) {%- endcomment -%}
+            {%- capture retro -%}<button type="button" class="retro-palabra" data-retro aria-label="retrogaming" title="¿Jugamos?">{% assign letras = "retrogaming" | split: "" %}{% for letra in letras %}<span style="--i: {{ forloop.index0 }}">{{ letra }}</span>{% endfor %}</button>{%- endcapture %}
+            <p class="editorial-resumen">{{ perfil.personal | replace_first: "retrogaming", retro }}</p>
             <p class="editorial-enlaces">
                 <a href="{{ '/about/' | relative_url }}">Más sobre mí →</a>
                 <a href="{{ '/mi-cv/' | relative_url }}">Mi CV →</a>

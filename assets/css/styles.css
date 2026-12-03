@@ -4,6 +4,7 @@
     @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700');
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
     @import url('https://fonts.googleapis.com/css2?family=Cousine:ital,wght@0,400;0,700;1,400;1,700');
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap');
 
 
    :root {
@@ -54,22 +55,62 @@
     --separator-color: #44475A; 
 }
 
+/* Temas retro (easter egg de "retrogaming" en la home). Detalles en la sección "TEMAS RETRO". */
 [data-theme="gameboy"] {
-    
-    --body-background-color: #DDE7C7; 
-    --font-color: #0F380F;            
+    --body-background-color: #C4D79B;
+    --header-background-color: #0F380F;
+    --header-font-color: #9BBC0F;
+    --font-color: #0F380F;
     --title-font-color: #0F380F;
-    --font-color-negative: #FFFFFF;       
-    --header-background-color: #0F380F; 
-    --header-font-color: #9BBC0F;      
+    --font-color-negative: #C4D79B;
 
     --primary-color: #0F380F;
     --secondary-color: #306230;
-    --terciary-color: #306230; 
-    
-    --link-color: #306230; 
-    --badge-color: #8B947E;
-    --separator-color: #B8C7A5;
+    --terciary-color: #306230;
+
+    --link-color: #306230;
+    --badge-color: #8BAC0F;
+    --separator-color: #306230;
+
+    --title-font: 'Silkscreen', monospace;
+}
+
+[data-theme="nes"] {
+    --body-background-color: #E6E6E6;
+    --header-background-color: #2B2B2B;
+    --header-font-color: #F5F5F5;
+    --font-color: #1E1E1E;
+    --title-font-color: #000000;
+    --font-color-negative: #FFFFFF;
+
+    --primary-color: #1E1E1E;
+    --secondary-color: #4D4D4D;
+    --terciary-color: #7A7A7A;
+
+    --link-color: #C8102E;
+    --badge-color: #D2D2D2;
+    --separator-color: #7A7A7A;
+
+    --title-font: 'Press Start 2P', monospace;
+}
+
+[data-theme="snes"] {
+    --body-background-color: #E5E3EE;
+    --header-background-color: #3D3474;
+    --header-font-color: #FFFFFF;
+    --font-color: #25213B;
+    --title-font-color: #1B1730;
+    --font-color-negative: #FFFFFF;
+
+    --primary-color: #3D3474;
+    --secondary-color: #575170;
+    --terciary-color: #8A85A1;
+
+    --link-color: #6449C2;
+    --badge-color: #D4D1E2;
+    --separator-color: #A39EBB;
+
+    --title-font: 'Pixelify Sans', sans-serif;
 }
 
 * {
@@ -1520,6 +1561,193 @@ h6 { font-size: var(--h6-size); }
 
     .entrada-contenido > p:first-child {
         font-size: 1.15rem;
+    }
+}
+
+/* ============================================
+   TEMAS RETRO (easter egg: clic en "retrogaming" en la home)
+   Paletas al inicio del archivo; se activan con updateTheme() y se sale con el botón de tema.
+   ============================================ */
+
+/* "retrogaming": negrita y letras con los colores de los botones de Super Nintendo */
+.retro-palabra {
+    --snes-rojo: #D9172B;
+    --snes-amarillo: #E3A400;
+    --snes-verde: #00964A;
+    --snes-azul: #2D5BC4;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+
+[data-theme="dark"] .retro-palabra {
+    --snes-rojo: #FF5A6A;
+    --snes-amarillo: #FFC93C;
+    --snes-verde: #3DDC84;
+    --snes-azul: #7AA2FF;
+    text-shadow: none;
+}
+
+.retro-palabra span {
+    display: inline-block;
+}
+
+.retro-palabra span:nth-child(4n + 1) { color: var(--snes-rojo); }
+.retro-palabra span:nth-child(4n + 2) { color: var(--snes-amarillo); }
+.retro-palabra span:nth-child(4n + 3) { color: var(--snes-verde); }
+.retro-palabra span:nth-child(4n) { color: var(--snes-azul); }
+
+/* Al pasar el mouse, las letras saltan en ola */
+.retro-palabra:hover span,
+.retro-palabra:focus-visible span {
+    animation: retro-salto 0.5s ease calc(var(--i) * 40ms);
+}
+
+.retro-palabra:focus-visible {
+    outline: 2px dashed var(--link-color);
+    outline-offset: 3px;
+}
+
+@keyframes retro-salto {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-0.25em); }
+}
+
+/* --- Ajustes comunes a las fuentes pixeladas (NES y Game Boy son muy anchas) --- */
+
+:is([data-theme="nes"], [data-theme="gameboy"]) .header-logo {
+    font-size: 1.75rem;
+    letter-spacing: 0;
+}
+
+:is([data-theme="nes"], [data-theme="gameboy"]) :is(.editorial-titulo, .listado-titulo, .post-heading) {
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    line-height: 1.35;
+    letter-spacing: 0;
+}
+
+:is([data-theme="nes"], [data-theme="gameboy"]) :is(h2, h3, h4, .editorial-row__titulo, .listado-item__titulo, .entrada-navegacion__titulo) {
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0;
+}
+
+/* Los textos largos que usaban la fuente de títulos vuelven a la del cuerpo para poder leerse */
+:is([data-theme="nes"], [data-theme="gameboy"], [data-theme="snes"]) :is(.editorial-bajada, .listado-descripcion, .entrada-contenido > p:first-child, blockquote) {
+    font-family: var(--body-font);
+}
+
+:is([data-theme="nes"], [data-theme="gameboy"]) .editorial-label {
+    font-family: var(--title-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+}
+
+:is([data-theme="nes"], [data-theme="gameboy"]) :is(.editorial-label, .category-tag, .tag, .entrada-indice--chips a, .editorial-foto img, figure.highlight) {
+    border-radius: 0;
+}
+
+[data-theme="snes"] :is(.header-logo, .editorial-titulo, .listado-titulo, .post-heading) {
+    letter-spacing: 0;
+}
+
+/* --- NES: franja roja, bordes rectos y sombras duras --- */
+
+[data-theme="nes"] .header {
+    border-bottom: 6px solid #C8102E;
+}
+
+[data-theme="nes"] .editorial-label {
+    border: 2px solid var(--primary-color);
+    box-shadow: 3px 3px 0 var(--primary-color);
+}
+
+[data-theme="nes"] .editorial-foto img {
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0 #000000;
+}
+
+/* --- SNES: franja con los cuatro colores y chips redondeados como sus botones --- */
+
+[data-theme="snes"] .header {
+    border-bottom: 6px solid transparent;
+    border-image: linear-gradient(90deg, #D9172B 0 25%, #E3A400 25% 50%, #00964A 50% 75%, #2D5BC4 75% 100%) 1;
+}
+
+[data-theme="snes"] :is(.editorial-label, .category-tag, .tag, .entrada-indice--chips a) {
+    border-radius: 999px;
+}
+
+[data-theme="snes"] .editorial-foto img {
+    border-radius: 16px;
+}
+
+/* --- Game Boy: franja verde y fotos teñidas con la paleta de la pantalla --- */
+
+[data-theme="gameboy"] .header {
+    border-bottom: 6px solid #8BAC0F;
+}
+
+[data-theme="gameboy"] main img {
+    filter: grayscale(1) sepia(1) hue-rotate(45deg) saturate(1.8) brightness(0.85) contrast(1.1);
+}
+
+/* --- Aviso y destello al activar un tema --- */
+
+.retro-aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 2000;
+    max-width: calc(100% - 2rem);
+    padding: 0.85rem 1.25rem;
+    border: 3px solid var(--primary-color);
+    background-color: var(--body-background-color);
+    box-shadow: 4px 4px 0 var(--primary-color);
+    font-family: var(--title-font);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--title-font-color);
+    opacity: 0;
+    transform: translate(-50%, 1rem);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.retro-aviso.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.retro-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 4px), #FFFFFF;
+    pointer-events: none;
+    animation: retro-flash 0.6s steps(6) forwards;
+}
+
+@keyframes retro-flash {
+    from { opacity: 0.9; }
+    to { opacity: 0; }
+}
+
+@media (max-width: 480px) {
+    :is([data-theme="nes"], [data-theme="gameboy"]) .header-logo {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .retro-palabra span {
+        animation: none !important;
     }
 }
 
