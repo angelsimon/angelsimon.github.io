@@ -1770,6 +1770,283 @@ h6 { font-size: var(--h6-size); }
 }
 
 /* ============================================
+   GITHUB (/github/)
+   Los datos los completa assets/js/github.js.
+   ============================================ */
+
+.github-bloque {
+    margin-top: 3.5rem;
+}
+
+.github-bloque__encabezado {
+    display: flex;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.github-bloque__encabezado .editorial-label {
+    margin-bottom: 0.4rem;
+}
+
+.github-bloque__avatar {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--badge-color);
+}
+
+.github-bloque__titulo {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.github-bloque__titulo a {
+    color: var(--title-font-color);
+    text-decoration: none;
+}
+
+.github-bloque__titulo a:hover {
+    color: var(--link-color);
+}
+
+.github-bloque__descripcion {
+    margin: 0.2rem 0 0;
+    font-size: 0.95rem;
+    color: var(--secondary-color);
+}
+
+.github-numeros {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 0;
+    border-top: 3px solid var(--primary-color);
+    border-bottom: 1px dashed var(--separator-color);
+}
+
+.github-numeros dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+.github-numeros dd {
+    margin: 0;
+    font-family: var(--title-font);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--title-font-color);
+}
+
+/* Gráfico de contribuciones: 7 filas (domingo a sábado) y una columna por semana */
+.github-calendario {
+    --celda: clamp(10px, 1.2vw, 16px);
+    --separacion: 3px;
+}
+
+.github-calendario__marco {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.github-calendario__meses {
+    display: grid;
+    grid-template-columns: repeat(var(--semanas, 53), var(--celda));
+    gap: var(--separacion);
+    width: max-content;
+    margin: 0 0 4px 2.25rem;
+    font-size: 0.7rem;
+    line-height: 1.2;
+    color: var(--secondary-color);
+    white-space: nowrap;
+}
+
+.github-calendario__cuerpo {
+    display: flex;
+    gap: 0.5rem;
+    width: max-content;
+}
+
+.github-calendario__dias {
+    display: grid;
+    grid-template-rows: repeat(7, var(--celda));
+    gap: var(--separacion);
+    width: 1.75rem;
+    font-size: 0.65rem;
+    line-height: var(--celda);
+    color: var(--secondary-color);
+}
+
+.github-calendario__grilla {
+    display: grid;
+    grid-template-rows: repeat(7, var(--celda));
+    grid-auto-flow: column;
+    grid-auto-columns: var(--celda);
+    gap: var(--separacion);
+}
+
+.github-dia {
+    display: inline-block;
+    width: var(--celda);
+    height: var(--celda);
+    border-radius: 3px;
+    background-color: color-mix(in srgb, var(--separator-color) 22%, transparent);
+}
+
+.github-dia--vacio {
+    background-color: transparent;
+}
+
+/* Cuatro intensidades del color de acento: se adapta a todos los temas */
+.github-dia[data-nivel="1"] {
+    background-color: color-mix(in srgb, var(--link-color) 30%, var(--body-background-color));
+}
+
+.github-dia[data-nivel="2"] {
+    background-color: color-mix(in srgb, var(--link-color) 55%, var(--body-background-color));
+}
+
+.github-dia[data-nivel="3"] {
+    background-color: color-mix(in srgb, var(--link-color) 78%, var(--body-background-color));
+}
+
+.github-dia[data-nivel="4"] {
+    background-color: var(--link-color);
+}
+
+.github-calendario__pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+}
+
+.github-leyenda {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--separacion);
+}
+
+.github-leyenda > span:first-child {
+    margin-right: 0.25rem;
+}
+
+.github-leyenda > span:last-child {
+    margin-left: 0.25rem;
+}
+
+.github-detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1.5rem 3rem;
+    margin-top: 1.75rem;
+}
+
+.github-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.github-chip {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background-color: color-mix(in srgb, var(--link-color) 15%, transparent);
+    font-size: 0.85rem;
+    color: var(--title-font-color);
+}
+
+.github-repos {
+    list-style: none;
+}
+
+.github-repo {
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed var(--separator-color);
+}
+
+.github-repo:first-child {
+    padding-top: 0;
+}
+
+.github-repo:last-child {
+    border-bottom: none;
+}
+
+.github-repo__nombre {
+    font-family: var(--title-font);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--title-font-color);
+    text-decoration: none;
+}
+
+.github-repo__nombre:hover {
+    color: var(--link-color);
+}
+
+.github-repo__descripcion,
+.github-repo__meta {
+    margin: 0.2rem 0 0;
+    line-height: 1.5;
+    color: var(--secondary-color);
+}
+
+.github-repo__descripcion {
+    font-size: 0.9rem;
+}
+
+.github-repo__meta {
+    font-size: 0.8rem;
+}
+
+.github-aviso {
+    margin: 0;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--secondary-color);
+}
+
+.github-nota {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--separator-color);
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+}
+
+.github-nota a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+.github-nota a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .github-numeros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .github-detalle {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ============================================
    RESPONSIVE - TABLET
    ============================================ */
 

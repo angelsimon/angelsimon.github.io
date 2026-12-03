@@ -34,6 +34,18 @@ redes:
   - nombre: LinkedIn
     url: https://www.linkedin.com/in/arsimon/
   - nombre: GitHub
-    url: https://www.github.com/angelsimon/
+    url: /github/          # página propia con las estadísticas de las cuentas de abajo
   - nombre: Instagram
     url: https://www.instagram.com/legna.nomis
+
+# Cuentas de GitHub que se muestran en /github/ (estadísticas y gráfico de contribuciones)
+github:
+  - usuario: angelsimon
+    etiqueta: Personal
+    descripcion: GitHub personal
+  - usuario: angel-utn
+    etiqueta: UTN FRGP
+    descripcion: GitHub profesional de la UTN FRGP
+  - usuario: angelsimon-halley
+    etiqueta: Trabajo
+    descripcion: GitHub profesional de mi trabajo como desarrollador

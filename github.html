@@ -1,0 +1,71 @@
+---
+layout: default
+title: GitHub
+permalink: /github/
+description: "Mi actividad en GitHub: la cuenta personal, la de la UTN FRGP y la de mi trabajo como desarrollador."
+---
+{%- comment -%}
+  Estadísticas de las cuentas de GitHub listadas en _data/perfil.yml (clave `github`).
+  El HTML se arma acá; assets/js/github.js completa los números, el gráfico de contribuciones,
+  los lenguajes y la actividad reciente con datos públicos (API de GitHub y github-contributions-api).
+  Estilos: sección "GITHUB" de styles.css.
+{%- endcomment -%}
+{%- include home/datos.html -%}
+{%- assign cuentas = perfil.github -%}
+{%- capture etiqueta -%}{{ cuentas.size }} {% if cuentas.size == 1 %}cuenta{% else %}cuentas{% endif %}{%- endcapture -%}
+
+<div class="listado github" data-github>
+    {% include listado/encabezado.html etiqueta=etiqueta titulo="GitHub" descripcion=page.description %}
+
+    <section class="github-bloque" aria-labelledby="github-todas">
+        <header class="github-bloque__encabezado">
+            <div>
+                <p class="editorial-label">Todas las cuentas</p>
+                <h2 id="github-todas" class="github-bloque__titulo">Contribuciones del último año</h2>
+                <p class="github-bloque__descripcion" data-total>Cargando…</p>
+            </div>
+        </header>
+        <div class="github-calendario" data-calendario="todas"></div>
+    </section>
+
+    {%- for cuenta in cuentas %}
+    <section class="github-bloque" data-usuario="{{ cuenta.usuario }}" aria-labelledby="github-{{ cuenta.usuario }}">
+        <header class="github-bloque__encabezado">
+            <img class="github-bloque__avatar" src="https://github.com/{{ cuenta.usuario }}.png?size=112" alt="" width="56" height="56" loading="lazy">
+            <div>
+                <p class="editorial-label">{{ cuenta.etiqueta }}</p>
+                <h2 id="github-{{ cuenta.usuario }}" class="github-bloque__titulo"><a href="https://github.com/{{ cuenta.usuario }}" target="_blank" rel="noopener">{{ cuenta.usuario }} ↗</a></h2>
+                <p class="github-bloque__descripcion">{{ cuenta.descripcion }}</p>
+            </div>
+        </header>
+
+        <dl class="github-numeros">
+            <div><dt>Contribuciones</dt><dd data-dato="contribuciones">—</dd></div>
+            <div><dt>Repositorios</dt><dd data-dato="repos">—</dd></div>
+            <div><dt>Estrellas</dt><dd data-dato="estrellas">—</dd></div>
+            <div><dt>Seguidores</dt><dd data-dato="seguidores">—</dd></div>
+        </dl>
+
+        <div class="github-calendario" data-calendario></div>
+
+        <div class="github-detalle">
+            <div>
+                <p class="entrada-bloque__titulo">Lenguajes</p>
+                <div class="github-chips" data-lenguajes></div>
+            </div>
+            <div>
+                <p class="entrada-bloque__titulo">Actividad reciente</p>
+                <ol class="github-repos" data-repos></ol>
+            </div>
+        </div>
+    </section>
+    {%- endfor %}
+
+    <noscript>
+        <p class="github-aviso">Para ver las estadísticas hace falta JavaScript. Los perfiles se pueden ver directamente en GitHub con los links de cada cuenta.</p>
+    </noscript>
+
+    <p class="github-nota">Datos públicos de la <a href="https://docs.github.com/rest" target="_blank" rel="noopener">API de GitHub</a> y de <a href="https://github.com/grubersjoe/github-contributions-api" target="_blank" rel="noopener">github-contributions-api</a>. Se consultan desde tu navegador y se guardan durante 6 horas.</p>
+</div>
+
+<script src="{{ '/assets/js/github.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

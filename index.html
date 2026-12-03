@@ -22,7 +22,11 @@ layout: default
                 <a href="{{ '/about/' | relative_url }}">Más sobre mí →</a>
                 <a href="{{ '/mi-cv/' | relative_url }}">Mi CV →</a>
                 {%- for red in perfil.redes %}
+                {%- if red.url contains "://" %}
                 <a href="{{ red.url }}" target="_blank" rel="noopener">{{ red.nombre }} ↗</a>
+                {%- else %}
+                <a href="{{ red.url | relative_url }}">{{ red.nombre }} →</a>
+                {%- endif %}
                 {%- endfor %}
             </p>
         </div>
