@@ -8,7 +8,7 @@
 
     <button id="backToTop" class="back-to-top" aria-label="Volver arriba">↑</button>
 
-    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     {% include footer.html %}
     {% include google_analytics.html %}
 </body>
