@@ -1,0 +1,68 @@
+{%- comment -%}
+  Listado de categorías o tags (categories.html y tags.html). Parámetro: tipo = "categories" | "tags".
+  Agrupa las entradas del blog y las páginas estáticas (colección _paginas), sin borradores.
+  Con un ancla en la URL (ej. /categories/#programación) se muestra sólo ese grupo y su nombre aparece
+  resaltado: lo resuelve el CSS con :target y :has(), sin JavaScript. Sin ancla se muestran todos.
+  Los slugs (`| slugify`) coinciden con los links de post.html y de /blog/.
+{%- endcomment -%}
+{%- include home/datos.html -%}
+{%- if include.tipo == "tags" -%}
+    {%- assign campo = "tags" -%}
+    {%- assign base = "/tags/" | relative_url -%}
+    {%- assign chip = "tag" -%}
+    {%- assign singular = "tag" -%}
+    {%- assign plural = "tags" -%}
+    {%- assign ver_todas = "Ver todos los tags" -%}
+{%- else -%}
+    {%- assign campo = "categories" -%}
+    {%- assign base = "/categories/" | relative_url -%}
+    {%- assign chip = "category-tag" -%}
+    {%- assign singular = "categoría" -%}
+    {%- assign plural = "categorías" -%}
+    {%- assign ver_todas = "Ver todas las categorías" -%}
+{%- endif -%}
+{%- assign documentos = home_posts | concat: home_paginas -%}
+{%- comment -%} Nombres usados por algún documento, en orden alfabético sin distinguir mayúsculas {%- endcomment -%}
+{%- capture nombres -%}{% for doc in documentos %}{% for nombre in doc[campo] %}{{ nombre }}|{% endfor %}{% endfor %}{%- endcapture -%}
+{%- assign nombres = nombres | split: "|" | uniq | sort_natural -%}
+{%- capture etiqueta -%}{{ nombres.size }} {% if nombres.size == 1 %}{{ singular }}{% else %}{{ plural }}{% endif %}{%- endcapture -%}
+
+<div class="listado taxonomia">
+    {% include listado/encabezado.html etiqueta=etiqueta titulo=page.title descripcion=page.description %}
+
+    <nav class="taxonomia-indice" aria-label="{{ ver_todas | remove: 'Ver ' | capitalize }}">
+        {%- for nombre in nombres %}
+        {%- if campo == "tags" %}{% assign visibles = documentos | where_exp: "p", "p.tags contains nombre" %}{% else %}{% assign visibles = documentos | where_exp: "p", "p.categories contains nombre" %}{% endif %}
+        <span class="{{ chip }}"><a href="{{ base }}#{{ nombre | slugify }}">{{ nombre }}<span class="taxonomia-cuenta">{{ visibles.size }}</span></a></span>
+        {%- endfor %}
+    </nav>
+
+    {%- for nombre in nombres %}
+    {%- if campo == "tags" %}{% assign visibles = documentos | where_exp: "p", "p.tags contains nombre" %}{% else %}{% assign visibles = documentos | where_exp: "p", "p.categories contains nombre" %}{% endif %}
+    {%- assign slug = nombre | slugify %}
+    <section class="taxonomia-grupo" id="{{ slug }}" aria-labelledby="titulo-{{ slug }}">
+        <header class="taxonomia-grupo__encabezado">
+            <h2 id="titulo-{{ slug }}" class="taxonomia-grupo__titulo"><span class="taxonomia-grupo__hash">#</span><span class="taxonomia-grupo__marca">{{ nombre }}</span></h2>
+            <span class="taxonomia-grupo__total">{{ visibles.size }} {% if visibles.size == 1 %}entrada{% else %}entradas{% endif %}</span>
+            <a class="taxonomia-grupo__todas home-more" href="{{ base }}">{{ ver_todas }} →</a>
+        </header>
+        <ol class="listado-lista">
+            {%- for doc in visibles %}
+            {%- comment -%} Las páginas estáticas muestran su última actualización {%- endcomment -%}
+            {%- assign fecha = doc.last_modified_at | default: doc.date %}
+            {%- assign mes = fecha | date: "%-m" | minus: 1 %}
+            <li class="listado-item">
+                <time class="listado-item__lateral" datetime="{{ fecha | date_to_xmlschema }}">
+                    <span class="listado-item__numero">{{ fecha | date: "%d" }}</span>
+                    <span class="listado-item__sub">{{ home_meses_cortos[mes] }} {{ fecha | date: "%Y" }}</span>
+                </time>
+                <div>
+                    <h3 class="listado-item__titulo"><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></h3>
+                    <p class="listado-item__extracto">{% include home/extracto.html item=doc palabras=30 %}</p>
+                </div>
+            </li>
+            {%- endfor %}
+        </ol>
+    </section>
+    {%- endfor %}
+</div>

@@ -980,8 +980,9 @@ h6 { font-size: var(--h6-size); }
     letter-spacing: -0.025em;
 }
 
-/* El nombre resaltado como con marcador */
-.editorial-titulo__nombre {
+/* Resaltado tipo marcador: el nombre en la home y el grupo elegido en /categories/ y /tags/ */
+.editorial-titulo__nombre,
+.taxonomia-grupo:target .taxonomia-grupo__marca {
     padding: 0 0.04em;
     background: linear-gradient(transparent 52%, color-mix(in srgb, var(--link-color) 40%, transparent) 52%, color-mix(in srgb, var(--link-color) 40%, transparent) 80%, transparent 80%);
 }
@@ -1262,6 +1263,67 @@ h6 { font-size: var(--h6-size); }
         max-width: none;
         padding-top: 0.75rem;
     }
+}
+
+/* ============================================
+   TAXONOMÍAS (/categories/ y /tags/)
+   Usa el encabezado y las filas de LISTADOS.
+   ============================================ */
+
+.taxonomia-indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.taxonomia-cuenta {
+    margin-left: 0.4em;
+    opacity: 0.7;
+}
+
+.taxonomia-grupo {
+    margin-top: 3.5rem;
+    scroll-margin-top: 8rem;
+}
+
+.taxonomia-grupo__encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.taxonomia-grupo__titulo {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.2;
+}
+
+.taxonomia-grupo__hash {
+    margin-right: 0.05em;
+    font-weight: 400;
+    color: var(--link-color);
+}
+
+.taxonomia-grupo__total {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+}
+
+.taxonomia-grupo__todas {
+    display: none;
+    margin-left: auto;
+}
+
+/* Grupo elegido desde la URL (#slug): se muestra el link para volver a ver todos */
+.taxonomia-grupo:target .taxonomia-grupo__todas {
+    display: inline;
+}
+
+/* Si hay un grupo elegido, se ocultan los demás (sin :has() se ven todos, con el elegido resaltado) */
+.taxonomia:has(.taxonomia-grupo:target) .taxonomia-grupo:not(:target) {
+    display: none;
 }
 
 /* ============================================
