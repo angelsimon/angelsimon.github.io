@@ -283,3 +283,45 @@ document.addEventListener('DOMContentLoaded', () => {
     actualizarFotoPerfil();
     new MutationObserver(actualizarFotoPerfil).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
 });
+
+// ============================================
+// EL PUNTO DEL SALUDO REBOTA
+// ============================================
+
+// Alto (en px) que el punto puede subir sin pasarse de la "l", medido con la fuente real del título
+function alturaMaximaSalto(punto) {
+    const estilo = getComputedStyle(punto);
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `${estilo.fontStyle} ${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`;
+    const alto = (texto) => ctx.measureText(texto).actualBoundingBoxAscent;
+    return Math.max(0, alto('l') - alto('.'));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const titulo = document.querySelector('.editorial-titulo');
+    const punto = titulo && titulo.querySelector('.editorial-titulo__punto');
+    if (!punto || !punto.animate) return;
+
+    const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sube = 'cubic-bezier(0.33, 1, 0.68, 1)';   // frena al llegar arriba
+    const cae = 'cubic-bezier(0.32, 0, 0.67, 0)';    // acelera al caer
+    let animacion = null;
+
+    titulo.addEventListener('mouseenter', () => {
+        if (sinMovimiento.matches) return;
+        if (animacion && animacion.playState === 'running') return;
+
+        const h = alturaMaximaSalto(punto) * (0.35 + Math.random() * 0.65);
+        const pos = (y, sx = 1, sy = 1) => `translateY(${-y}px) scale(${sx}, ${sy})`;
+
+        animacion = punto.animate([
+            { offset: 0,    transform: pos(0),               easing: sube },
+            { offset: 0.30, transform: pos(h),               easing: cae },
+            { offset: 0.55, transform: pos(0, 1.3, 0.7),     easing: sube },
+            { offset: 0.70, transform: pos(h * 0.3),         easing: cae },
+            { offset: 0.84, transform: pos(0, 1.15, 0.85),   easing: sube },
+            { offset: 0.92, transform: pos(h * 0.08),        easing: cae },
+            { offset: 1,    transform: pos(0) },
+        ], { duration: 650 + h * 4 });
+    });
+});
