@@ -11,7 +11,9 @@ Un breve listado de todos los libros que leí, estoy leyendo (📌), recomiendo 
 
 ### 2026
 
-- El veredicto ▪ Michael Connelly 📌
+- El silencio del bosque ▪ Tana French 📌
+- Uzumaki ▪ Junji Ito
+- El veredicto ▪ Michael Connelly
 - El inocente ▪ Michael Connelly
 - La mujer de negro ▪ Susan Hill 
 - El juego de Gerald ▪ Stephen King
