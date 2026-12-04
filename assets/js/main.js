@@ -256,3 +256,30 @@ function mostrarAvisoRetro(texto) {
     clearTimeout(aviso.temporizador);
     aviso.temporizador = setTimeout(() => aviso.classList.remove('visible'), 4500);
 }
+
+// ============================================
+// FOTO DE PERFIL SEGÚN EL TEMA
+// Con los temas retro, la foto de la home (img[data-foto-perfil]) se cambia por el retrato
+// en pixel art de su atributo data-foto-<tema>. Se observa el atributo data-theme del body,
+// así funciona con el easter egg, con el botón de tema y al cargar con un tema guardado.
+// ============================================
+
+function actualizarFotoPerfil() {
+    const tema = document.body.getAttribute('data-theme');
+    document.querySelectorAll('img[data-foto-perfil]').forEach((img) => {
+        if (!img.dataset.fotoOriginal) {
+            img.dataset.fotoOriginal = img.getAttribute('src');
+            img.dataset.fotoAltOriginal = img.getAttribute('alt');
+        }
+        const retrato = img.getAttribute('data-foto-' + tema);
+        const src = retrato || img.dataset.fotoOriginal;
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+        img.setAttribute('alt', retrato ? img.dataset.fotoAltRetro : img.dataset.fotoAltOriginal);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('img[data-foto-perfil]')) return;
+    actualizarFotoPerfil();
+    new MutationObserver(actualizarFotoPerfil).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+});

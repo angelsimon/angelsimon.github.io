@@ -31,7 +31,7 @@ layout: default
             </p>
         </div>
         <figure class="editorial-foto">
-            <img src="{{ perfil.foto | relative_url }}" alt="Foto de {{ perfil.nombre }}">
+            {% include foto-perfil.html %}
         </figure>
     </section>
 

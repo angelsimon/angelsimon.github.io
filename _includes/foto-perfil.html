@@ -1,0 +1,7 @@
+{%- comment -%}
+  Foto de perfil (home y "Sobre mí"). Con los temas retro, main.js la cambia por el retrato en pixel art
+  de su atributo data-foto-<tema>; los retratos están en _data/perfil.yml (foto_retro).
+  Parámetro opcional: clase.
+{%- endcomment -%}
+{%- assign datos_perfil = site.data.perfil -%}
+<img src="{{ datos_perfil.foto | relative_url }}" alt="Foto de {{ datos_perfil.nombre }}"{% if include.clase %} class="{{ include.clase }}"{% endif %} data-foto-perfil data-foto-alt-retro="Retrato en pixel art de {{ datos_perfil.nombre }}"{% for retrato in datos_perfil.foto_retro %} data-foto-{{ retrato[0] }}="{{ retrato[1] | relative_url }}"{% endfor %}>

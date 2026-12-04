@@ -49,3 +49,9 @@ github:
   - usuario: angelsimon-halley
     etiqueta: Trabajo
     descripcion: GitHub profesional de mi trabajo como desarrollador
+
+# Retratos en pixel art que reemplazan a la foto de la home con los temas retro (easter egg de "retrogaming")
+foto_retro:
+  gameboy: /images/retro/perfil-gameboy.webp
+  nes: /images/retro/perfil-nes.webp
+  snes: /images/retro/perfil-snes.webp

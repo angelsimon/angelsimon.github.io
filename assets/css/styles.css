@@ -1667,7 +1667,7 @@ h6 { font-size: var(--h6-size); }
     letter-spacing: 0.05em;
 }
 
-:is([data-theme="nes"], [data-theme="gameboy"]) :is(.editorial-label, .category-tag, .tag, .entrada-indice--chips a, .editorial-foto img, figure.highlight) {
+:is([data-theme="nes"], [data-theme="gameboy"]) :is(.editorial-label, .category-tag, .tag, .entrada-indice--chips a, img[data-foto-perfil], figure.highlight) {
     border-radius: 0;
 }
 
@@ -1686,7 +1686,7 @@ h6 { font-size: var(--h6-size); }
     box-shadow: 3px 3px 0 var(--primary-color);
 }
 
-[data-theme="nes"] .editorial-foto img {
+[data-theme="nes"] img[data-foto-perfil] {
     border: 4px solid #000000;
     box-shadow: 6px 6px 0 #000000;
 }
@@ -1702,7 +1702,7 @@ h6 { font-size: var(--h6-size); }
     border-radius: 999px;
 }
 
-[data-theme="snes"] .editorial-foto img {
+[data-theme="snes"] img[data-foto-perfil] {
     border-radius: 16px;
 }
 
@@ -1714,6 +1714,17 @@ h6 { font-size: var(--h6-size); }
 
 [data-theme="gameboy"] main img {
     filter: grayscale(1) sepia(1) hue-rotate(45deg) saturate(1.8) brightness(0.85) contrast(1.1);
+}
+
+/* --- Retratos en pixel art: main.js cambia la foto de la home según el tema --- */
+
+:is([data-theme="nes"], [data-theme="snes"], [data-theme="gameboy"]) img[data-foto-perfil] {
+    object-position: 50% 50%;
+}
+
+/* El retrato de Game Boy ya viene en la paleta verde: sin el filtro de las fotos */
+[data-theme="gameboy"] img[data-foto-perfil] {
+    filter: none;
 }
 
 /* --- Aviso y destello al activar un tema --- */
