@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cae = 'cubic-bezier(0.32, 0, 0.67, 0)';    // acelera al caer
     let animacion = null;
 
-    titulo.addEventListener('mouseenter', () => {
+    function saltar() {
         if (sinMovimiento.matches) return;
         if (animacion && animacion.playState === 'running') return;
 
@@ -323,5 +323,10 @@ document.addEventListener('DOMContentLoaded', () => {
             { offset: 0.92, transform: pos(h * 0.08),        easing: cae },
             { offset: 1,    transform: pos(0) },
         ], { duration: 650 + h * 4 });
-    });
+    }
+
+    titulo.addEventListener('mouseenter', saltar);
+
+    const fuentes = document.fonts ? document.fonts.ready : Promise.resolve();
+    fuentes.then(() => setTimeout(saltar, 400));
 });
